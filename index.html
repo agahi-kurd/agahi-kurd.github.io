@@ -477,7 +477,7 @@ window.shareCard=async(title,arabic,text)=>{
   const wrap=(t,f,w,m)=>{x.font=f;const L=[];let l='';for(const wd of String(t).split(/\s+/)){const n=l?l+' '+wd:wd;if(x.measureText(n).width>w&&l){L.push(l);l=wd}else l=n}if(l)L.push(l);if(L.length>m){L.length=m;L[m-1]+='…'}return L};
   let y=190;const blk=(t,f,col,lh,m)=>{if(!t)return;x.font=f;x.fillStyle=col;wrap(t,f,W-220,m).forEach(l=>{x.fillText(l,W/2,y);y+=lh});y+=36};
   blk(title,'700 60px Amiri,serif','#f1d48d',92,3);blk(arabic,'54px "Amiri Quran",Amiri,serif','#e9d7a9',112,5);blk(text,'42px Vazirmatn,sans-serif','#f2f0e8',74,8);
-  x.fillStyle='#cda95d';x.font='700 58px Amiri,serif';x.fillText('ئاگاهی',W/2,H-140);x.fillStyle='#a9b7c4';x.font='28px sans-serif';x.direction='ltr';x.fillText('agahi-kurd.github.io/agahi',W/2,H-90);
+  x.fillStyle='#cda95d';x.font='700 58px Amiri,serif';x.fillText('ئاگاهی',W/2,H-140);x.fillStyle='#a9b7c4';x.font='28px sans-serif';x.direction='ltr';x.fillText('agahi-kurd.github.io',W/2,H-90);
   const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],'agahi.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'ئاگاهی'});return}}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='agahi.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000)};
