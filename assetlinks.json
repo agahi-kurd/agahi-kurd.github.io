@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.agahikurd.agahi",
+        "sha256_cert_fingerprints": ["19:13:EF:5E:25:45:62:87:AD:77:14:23:DE:27:01:87:38:09:B0:29:BE:FF:9C:EB:7D:71:6D:A7:8A:86:A7:A1"]
+      }
+    }]
