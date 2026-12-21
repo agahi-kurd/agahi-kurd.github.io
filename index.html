@@ -374,6 +374,16 @@ show();setInterval(show,60000);
 </select>
 </div>
 <p class="note" id="quranModeNote">هەڵبژێرە: تەنها دەقی قورئان، یان وەرگێڕان بێ تەفسیر، یان بە تەفسیر.</p>
+<div style="margin:10px 0;display:grid;gap:8px">
+<select id="qari" aria-label="قورئانخوێن">
+<option value="server8.mp3quran.net/afs">مشاری العفاسی</option>
+<option value="server7.mp3quran.net/basit">عەبدولباست عەبدولسەمەد</option>
+<option value="server12.mp3quran.net/maher">ماهر المعیقلي</option>
+<option value="server11.mp3quran.net/sds">عبدالرحمن السدیس</option>
+<option value="server10.mp3quran.net/minsh">محمد صدیق المنشاوي</option>
+</select>
+<audio id="qaudio" controls preload="none" style="width:100%"></audio>
+</div>
 <div id="ayat"></div>
 </section>
 <section id="dua" hidden><div class="section-heading"><h2 data-i18n="duaTitle">دوعاکانی قورئان</h2></div><div id="duas"></div><div id="duaList"></div></section>
@@ -447,7 +457,13 @@ const sel=$('#sura');
 for(let i=1;i<=114;i++)sel.add(new Option('سوورەتی '+i,i));
 const namesReady=get('https://api.alquran.cloud/v1/surah').then(j=>j.data.forEach((s,i)=>sel.options[i].text=(i+1)+'. '+s.name)).catch(()=>{});
 let want;
+const qari=$('#qari'),qa=$('#qaudio');
+function setAudio(){const u='https://'+qari.value+'/'+String(sel.value).padStart(3,'0')+'.mp3';if(qa.getAttribute('src')!==u)qa.src=u}
+try{qari.value=localStorage.getItem('qari')||qari.value;if(!qari.value)qari.selectedIndex=0}catch(e){}
+qari.onchange=()=>{try{localStorage.setItem('qari',qari.value)}catch(e){}const p=!qa.paused;setAudio();if(p)qa.play().catch(()=>{})};
+qa.onended=()=>{if(+sel.value<114){sel.value=+sel.value+1;sel.onchange();qa.play().catch(()=>{})}};
 async function load(){
+  setAudio();
   const n=want=sel.value;$('#ayat').innerHTML='<p class="center">چاوەڕێ بکە…</p>';
   try{const j=await get(API+'sura/kurdish_bamoki/'+n);if(n===want){
     const mode=$('#quranMode').value;
