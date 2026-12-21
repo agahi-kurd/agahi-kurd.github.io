@@ -283,6 +283,8 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 #gNum{width:110px;text-align:center}
 .adkar{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
 .fvx{margin-top:6px}
+.playing{background:rgba(240,200,116,.22);border-radius:10px;box-shadow:0 0 0 2px rgba(240,200,116,.6)}
+.mushaf .playing{color:#fff}
 </style>
 </head>
 <body>
@@ -376,11 +378,11 @@ show();setInterval(show,60000);
 <p class="note" id="quranModeNote">هەڵبژێرە: تەنها دەقی قورئان، یان وەرگێڕان بێ تەفسیر، یان بە تەفسیر.</p>
 <div style="margin:10px 0;display:grid;gap:8px">
 <select id="qari" aria-label="قورئانخوێن">
-<option value="server8.mp3quran.net/afs">مشاری العفاسی</option>
-<option value="server7.mp3quran.net/basit">عەبدولباست عەبدولسەمەد</option>
-<option value="server12.mp3quran.net/maher">ماهر المعیقلي</option>
-<option value="server11.mp3quran.net/sds">عبدالرحمن السدیس</option>
-<option value="server10.mp3quran.net/minsh">محمد صدیق المنشاوي</option>
+<option value="Alafasy_128kbps">مشاری العفاسی</option>
+<option value="Abdul_Basit_Murattal_192kbps">عەبدولباست عەبدولسەمەد</option>
+<option value="MaherAlMuaiqly128kbps">ماهر المعیقلي</option>
+<option value="Abdurrahmaan_As-Sudais_192kbps">عبدالرحمن السدیس</option>
+<option value="Minshawy_Murattal_128kbps">محمد صدیق المنشاوي</option>
 </select>
 <audio id="qaudio" controls preload="none" style="width:100%"></audio>
 </div>
@@ -458,16 +460,26 @@ for(let i=1;i<=114;i++)sel.add(new Option('سوورەتی '+i,i));
 const namesReady=get('https://api.alquran.cloud/v1/surah').then(j=>j.data.forEach((s,i)=>sel.options[i].text=(i+1)+'. '+s.name)).catch(()=>{});
 let want;
 const qari=$('#qari'),qa=$('#qaudio');
-function setAudio(){const u='https://'+qari.value+'/'+String(sel.value).padStart(3,'0')+'.mp3';if(qa.getAttribute('src')!==u)qa.src=u}
+let qs_=0,qy=1,qb=false;
+const p3=x=>String(x).padStart(3,'0');
+const qurl=(su,ay)=>'https://everyayah.com/data/'+qari.value+'/'+p3(su)+p3(ay)+'.mp3';
+function mark(scroll){document.querySelectorAll('#ayat .playing').forEach(e=>e.classList.remove('playing'));
+ if(qb)return;const e=document.querySelector('#ayat [id="a'+qy+'"]');if(e&&(!qa.paused||qy>1)){e.classList.add('playing');if(scroll)e.scrollIntoView({block:'center',behavior:'smooth'})}}
+function setAya(ay,play){qy=ay;qb=play&&ay===1&&qs_!==1&&qs_!==9;qa.src=qb?qurl(1,1):qurl(qs_,qy);if(play)qa.play().catch(()=>{});mark(true)}
+function setAudio(){if(+sel.value!==qs_){qs_=+sel.value;setAya(1,false)}}
 try{qari.value=localStorage.getItem('qari')||qari.value;if(!qari.value)qari.selectedIndex=0}catch(e){}
-qari.onchange=()=>{try{localStorage.setItem('qari',qari.value)}catch(e){}const p=!qa.paused;setAudio();if(p)qa.play().catch(()=>{})};
-qa.onended=()=>{if(+sel.value<114){sel.value=+sel.value+1;sel.onchange();qa.play().catch(()=>{})}};
+qari.onchange=()=>{try{localStorage.setItem('qari',qari.value)}catch(e){}setAya(qy,!qa.paused)};
+qa.onended=()=>{if(qb){qb=false;qa.src=qurl(qs_,qy);qa.play().catch(()=>{});mark(true);return}
+ const total=document.querySelectorAll('#ayat [id^="a"]').length;
+ if(qy<total)setAya(qy+1,true);else if(qs_<114){sel.value=qs_+1;sel.onchange();setAya(1,true)}};
+qa.onplay=()=>mark(true);
+$('#ayat').addEventListener('click',ev=>{const e=ev.target.closest('.aya,.mushaf>span');if(e&&!ev.target.closest('button'))setAya(+e.id.slice(1),true)});
 async function load(){
   setAudio();
   const n=want=sel.value;$('#ayat').innerHTML='<p class="center">چاوەڕێ بکە…</p>';
   try{const j=await get(API+'sura/kurdish_bamoki/'+n);if(n===want){
     const mode=$('#quranMode').value;
-    $('#ayat').innerHTML=mode==='arabic'?`<div class="mushaf"><div class="stitle">${esc(nm(n))}</div>${j.result.map(a=>'<span id="a'+a.aya+'">'+esc(a.arabic_text)+' <span class="no">﴿'+ar(a.aya)+'﴾</span></span>').join(' ')}</div>`:j.result.map(a=>card(a,mode==='tafsir')).join('');
+    $('#ayat').innerHTML=mode==='arabic'?`<div class="mushaf"><div class="stitle">${esc(nm(n))}</div>${j.result.map(a=>'<span id="a'+a.aya+'">'+esc(a.arabic_text)+' <span class="no">﴿'+ar(a.aya)+'﴾</span></span>').join(' ')}</div>`:j.result.map(a=>card(a,mode==='tafsir')).join('');mark(false);
   }}
   catch(e){if(n===want)$('#ayat').innerHTML=fail}
 }
