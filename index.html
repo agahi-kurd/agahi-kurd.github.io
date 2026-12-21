@@ -326,13 +326,16 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <div class="sl s5"><div class="lattice"></div><div class="st"></div><svg class="sky" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice"><use href="#sk"/></svg></div>
 </div>
 <h2 data-i18n="wTitle">بەخێربێیت بۆ ئاگاهی</h2><p data-i18n="wSub">قورئان، دوعا و زانیاری ئاینی لە یەک شوێن</p><div class="orn">۞</div></div>
-<div class="quick"><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button></div>
+<div class="quick"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button></div>
 <div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div>
 <div id="ptBox" style="margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center">
 <h3 style="margin:0 0 8px">کاتەکانی بانگ</h3>
 <select id="ptCity" aria-label="شار"></select>
 <div id="ptList" style="margin-top:8px"></div>
-<small>سەرچاوەی کاتەکان: Bang-Kurdistan</small>
+<button id="azanBtn" class="pill" type="button">🔊 گوێگرتن لە بانگ</button>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="azanAuto"> لە کاتی بانگدا خۆکار لێبدات</label>
+<audio id="azan" preload="none" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
+
 </div>
 <script src="prayer-data.js"></script>
 <script>
@@ -349,6 +352,15 @@ function show(){
  var r=find(day)||(day==='02-29'&&find('02-28'));
  list.innerHTML=r?F.map(function(f){return '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+f[1]+'</span><b dir="ltr">'+r[f[0]]+'</b></div>'}).join(''):'کاتی ئەمڕۆ نییە.';
 }
+var az=document.getElementById('azan'),ab=document.getElementById('azanBtn'),au=document.getElementById('azanAuto'),last='';
+ab.onclick=function(){if(az.paused)az.play().catch(function(){});else{az.pause();az.currentTime=0}};
+az.onplay=function(){ab.textContent='⏹ وەستاندن'};az.onpause=az.onended=function(){ab.textContent='🔊 گوێگرتن لە بانگ'};
+try{au.checked=localStorage.getItem('azanAuto')==='1'}catch(e){}
+au.onchange=function(){try{localStorage.setItem('azanAuto',au.checked?'1':'0')}catch(e){}};
+setInterval(function(){if(!au.checked)return;var d=new Date(Date.now()+10800000),day=d.toISOString().slice(5,10),now=d.getUTCHours()*60+d.getUTCMinutes();
+ var r=CITY_DATA[sel.value].filter(function(x){return x.Date===day})[0];if(!r)return;
+ ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){var p=String(r[k]).split(':'),h=+p[0];if((k==='Dhuhr'&&h<10)||(k!=='Fajr'&&k!=='Dhuhr'&&h<12))h+=12;
+  var id=day+k;if(h*60+parseInt(p[1],10)===now&&last!==id){last=id;az.currentTime=0;az.play().catch(function(){})}})},15000);
 sel.onchange=function(){try{localStorage.setItem('ptCity',sel.value)}catch(e){}show()};
 show();setInterval(show,60000);
 })();
@@ -362,7 +374,10 @@ show();setInterval(show,60000);
 <button id="hCount" aria-label="count">0</button><button class="pill" id="hReset">↻ <span data-i18n="reset">سفرکردنەوە</span></button></div>
 </section>
 <section id="search" hidden><div class="section-heading"><h2>گەڕان</h2></div><div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div><div id="sres"></div></section>
-<section id="more" hidden><div class="tiles"><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div></section>
+<section id="more" hidden><div class="tiles"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div><p class="note" style="text-align:center;margin-top:24px">Bang-Kurdistan</p></section>
+<section id="azkar" hidden><div class="section-heading"><h2>زیکرەکان</h2></div>
+<div class="seg" id="azSeg"><button data-k="m" aria-pressed="true">بەیانیان</button><button data-k="e" aria-pressed="false">ئێواران</button><button data-k="s" aria-pressed="false">پێش خەوتن</button></div>
+<div id="azList"></div></section>
 <section id="quran" hidden>
 <div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="qs" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە قورئان (هەر وشەیەک)…"></div>
 <div class="grow" style="margin:8px 0"><button id="qMark" class="pill sm" type="button">🔖 نیشانەکردنی شوێن</button><button id="qGo" class="pill sm" type="button" hidden></button></div>
@@ -403,7 +418,7 @@ show();setInterval(show,60000);
 <section id="favs" hidden><div class="section-heading"><h2>دڵخوازەکان</h2></div><div id="favList"></div></section>
 <section id="qibla" hidden><div class="section-heading"><h2>قیبلەنما</h2></div><div class="tool"><div class="qdial"><div id="qArrow">▲</div></div><p id="qTxt" class="note"></p><button id="qBtn" class="pill" type="button">چالاککردنی قیبلەنما</button><p class="note">مۆبایلەکە ئاسۆیی بگرە و دوور لە ئاسن و موگناتیس. تیرەکە ئاراستەی قیبلە نیشان دەدات.</p></div></section>
 <section id="goal" hidden><div class="section-heading"><h2>ئامانجی خوێندنەوە</h2></div><div class="tool"><label for="gNum">ئامانجی ڕۆژانە (لاپەڕەی قورئان)</label><input id="gNum" type="number" min="1" max="604" inputmode="numeric"><div class="gbar"><i id="gFill"></i></div><b id="gToday"></b><div id="gStreak" class="note"></div><div class="grow"><button class="pill sm" data-g="1">+١ لاپەڕە</button><button class="pill sm" data-g="5">+٥</button><button class="pill sm" data-g="10">+١٠</button><button class="pill sm" data-g="-1">−١</button></div></div></section>
-<section id="questions" hidden><div class="section-heading"><h2>پرسیار و وەڵام</h2></div><div id="questionList"></div></section>
+<section id="questions" hidden><div class="section-heading"><h2>پرسیار و وەڵام</h2></div><details class="aya"><summary>پایەکانی ئیسلام چەندن؟</summary><p>پێنج: شایەتومان، نوێژ، زەکات، ڕۆژووی ڕەمەزان، حەج بۆ ئەوەی توانای هەبێت.</p></details><details class="aya"><summary>پایەکانی ئیمان چین؟</summary><p>باوەڕ بە خوا، فریشتەکان، کتێبەکان، پێغەمبەران، ڕۆژی دوایی، و قەدەر بە خێر و شەڕییەوە.</p></details><details class="aya"><summary>قورئان چەند سوورەتە؟</summary><p>١١٤ سوورەت.</p></details><details class="aya"><summary>یەکەم ئایەت کە دابەزی کامە بوو؟</summary><p>سەرەتای سوورەتی العلق: «اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ».</p></details><details class="aya"><summary>نوێژە فەرزەکان چەندن؟</summary><p>پێنج: بەیانی، نیوەڕۆ، عەسر، مەغریب، عیشا.</p></details><div id="questionList"></div></section>
 <section id="notes" hidden><div class="section-heading"><h2>تێبینییەکان</h2></div><div id="noteList"></div></section>
 <section id="admin" hidden>
 <div class="section-heading"><h2>بەشی خاوەن و بەڕێوەبردن</h2></div>
@@ -437,7 +452,7 @@ show();setInterval(show,60000);
 <label class="field-label" for="da_hd">ڕۆژی کۆچی</label><input id="da_hd" type="number" step="1" inputmode="numeric" value="0">
 <label class="field-label" for="da_hy">ساڵی کۆچی</label><input id="da_hy" type="number" step="1" inputmode="numeric" value="0">
 <div id="daPrev" class="datebar" style="height:auto;justify-content:flex-start;margin:10px 0;flex-wrap:wrap"></div>
-<button id="daSave" class="primary">پاشەکەوتکردنی ڕۆژژمێر</button>
+<p class="note">دەستکاری دەقەکان: دوگمەی ✏️ لە خوارەوەی شاشە دابگرە.</p><button id="daSave" class="primary">پاشەکەوتکردنی ڕۆژژمێر</button>
 </div>
 <p id="msg" class="note"></p>
 </section>
@@ -568,7 +583,7 @@ function dateHTML(a){a=a||{};const d=new Date(),P=(c,off)=>{const o={};new Intl.
   return `<span>${WD[d.getDay()]}</span><span>${k.day} ${KU[k.month-1]} ${k.year+1321+(+a.ky||0)}</span><span>${h.day} ${HJ[h.month-1]} ${h.year+(+a.hy||0)}</span>`}catch(e){return ''}}
 function drawDates(){$('#datebar').innerHTML=dateHTML(window.DADJ)}
 drawDates();setInterval(drawDates,600000);
-const SECS=['home','quran','dua','zikr','posts','books','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','questions'];
+const SECS=['azkar','home','quran','dua','zikr','posts','books','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','questions'];
 function go(n){SECS.forEach(x=>{const e=$('#'+x);if(e)e.hidden=x!==n});
  document.querySelectorAll('nav.bottom-nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(MAIN.includes(n)?n:n==='search'?'home':'more')));
  if(n==='dua')duas();if(n==='qibla'&&window.qStart)qStart();if(n==='goal'&&window.gDraw)gDraw();if(n==='favs'&&window.favDraw)favDraw();if(n==='quran'&&window.qbDraw)qbDraw();window.scrollTo(0,0)}
@@ -987,6 +1002,22 @@ const daV=()=>({kd:+$('#da_kd').value||0,ky:+$('#da_ky').value||0,hd:+$('#da_hd'
   daFill=()=>{const a=window.DADJ||{};['kd','ky','hd','hy'].forEach(k=>$('#da_'+k).value=+a[k]||0);daPrev()};
 ['kd','ky','hd','hy'].forEach(k=>$('#da_'+k).oninput=daPrev);daFill();
 $('#daSave').onclick=async()=>{if(!user)return;try{window.DADJ=daV();await F.setDoc(F.doc(db,'settings','dates'),window.DADJ);$('#msg').textContent='ڕۆژژمێر پاشەکەوت کرا.';drawDates()}catch(e){$('#msg').textContent='پاشەکەوت نەکرا ('+(e.code||'هەڵە')+')'}};
+let ov={};
+const skip=e=>!e||e.closest('script,style,textarea,#ayat,.ar,.arb,#edBtn,#form,#manageList');
+function applyOv(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t=root.nodeType===3?root:w.nextNode();
+ while(t){if(!skip(t.parentElement)){const k=t.nodeValue.trim();if(k&&ov[k]&&ov[k]!==k){t.__o=k;t.__n=ov[k];t.nodeValue=t.nodeValue.replace(k,ov[k])}}t=root.nodeType===3?null:w.nextNode()}}
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')applyOv(m.target);else m.addedNodes.forEach(applyOv)})).observe(document.body,{subtree:true,childList:true,characterData:true});
+F.getDoc(F.doc(db,'settings','ui')).then(d=>{(d.data()?.list||[]).forEach(x=>ov[x.o]=x.n);applyOv(document.body)}).catch(()=>{});
+let editing=false;const edBtn=document.createElement('button');edBtn.id='edBtn';edBtn.hidden=true;edBtn.textContent='✏️';
+edBtn.style.cssText='position:fixed;left:12px;bottom:90px;z-index:999;padding:12px 16px;border-radius:30px;font-size:1.1rem';document.body.append(edBtn);
+A.onAuthStateChanged(auth,u=>{edBtn.hidden=String(u?.email||'').toLowerCase()!==OWNER_EMAIL.toLowerCase();if(edBtn.hidden){editing=false;edBtn.textContent='✏️'}});
+edBtn.onclick=()=>{editing=!editing;edBtn.textContent=editing?'✅ تەواو':'✏️'};
+document.addEventListener('click',async ev=>{if(!editing||ev.target.closest('#edBtn'))return;ev.preventDefault();ev.stopImmediatePropagation();
+ const el=ev.target;if(skip(el))return;const t=[...el.childNodes,...el.querySelectorAll('span,b')].find(n=>n.nodeType===3&&n.nodeValue.trim())||el.querySelector('span,b')?.firstChild;
+ if(!t||t.nodeType!==3)return;const cur=t.nodeValue.trim(),orig=t.__n===cur?t.__o:cur,v=prompt('دەقی نوێ (بەتاڵ = گەڕانەوە بۆ ئەسڵ)',cur);if(v===null)return;
+ const nv=v.trim()||orig,old=ov[orig];if(nv===orig)delete ov[orig];else ov[orig]=nv;
+ try{await F.setDoc(F.doc(db,'settings','ui'),{list:Object.entries(ov).map(([o,n])=>({o,n}))});t.__o=orig;t.__n=nv;t.nodeValue=t.nodeValue.replace(cur,nv)}
+ catch(e){if(old)ov[orig]=old;else delete ov[orig];alert('پاشەکەوت نەکرا ('+(e.code||'هەڵە')+')')}},true);
 F.getDoc(F.doc(db,'settings','dates')).then(d=>{window.DADJ=d.data()||{};daFill();drawDates()}).catch(()=>{});
 $('#cancelEdit').onclick=()=>{editing=null;$('#type').value='posts';renderFields('posts');$('#formHeading').textContent='زیادکردنی ناوەڕۆک';$('#save').textContent='بڵاوکردنەوە';$('#cancelEdit').hidden=true;$('#msg').textContent='دەستکاری هەڵوەشێندرایەوە.'};
 $('#save').onclick=async()=>{
@@ -1026,6 +1057,58 @@ $('#save').onclick=async()=>{
   $('#save').disabled=false;
 };
 }catch{empty('نەتوانرا بهێنرێت')}
+</script>
+<script>
+(function(){
+const ikh='قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+fal='قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+nas='قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَٰهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ',
+tah='لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+alim='اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ';
+/* [دەق، ژمارە] ؛ دەقی @ لە API دەهێنرێت */
+const day=e=>[
+['@2:255',1],[ikh,3],[fal,3],[nas,3],
+['اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',1],
+[e?'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ':'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',1],
+['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',3],
+['حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',7],
+[alim,1],
+['يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',1],
+...(e?[['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]]:[]),
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100],
+[(e?'أَمْسَيْنَا وَأَمْسَى':'أَصْبَحْنَا وَأَصْبَحَ')+' الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، '+tah+'، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي '+(e?'هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا':'هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ')+'، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',1],
+[tah,10],['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',1],
+[(e?'أَمْسَيْنَا':'أَصْبَحْنَا')+' عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ',1],
+...(e?[]:[['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ',1]]),
+['اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ',3],
+['اللَّهُمَّ مَا '+(e?'أَمْسَى':'أَصْبَحَ')+' بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ',1],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',3],
+['اللَّهُمَّ إِنِّي '+(e?'أَمْسَيْتُ':'أَصْبَحْتُ')+' أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ',4],
+['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي',1],
+[tah,100],['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',100],
+['الْحَمْدُ لِلَّهِ وَحْدَهُ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى مَنْ لَا نَبِيَّ بَعْدَهُ',1],
+['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',10]];
+const D={m:day(false),e:day(true),s:[
+[ikh,3],[fal,3],[nas,3],['@2:255',1],['@2:285',1],['@2:286',1],
+['بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ',1],
+['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',1],['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',1],
+['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',34],
+['اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ',1],
+['اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ. اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ، وَأَغْنِنَا مِنَ الْفَقْرِ',1],
+['الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ',1],
+[alim,1],['خوێندنەوەی سوورەتی السجدة و سوورەتی الملك',1],
+['اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَى مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ',1]]};
+const box=document.getElementById('azList');let k='m';
+function draw(){box.textContent='';const key='az'+k+new Date().toDateString();let c={};try{c=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ D[k].forEach(([t,n],i)=>{const d=document.createElement('div'),p=document.createElement('div'),b=document.createElement('button');d.className='aya';p.className='arb';b.className='pill';b.type='button';
+  if(t[0]==='@'){p.textContent='…';fetch('https://api.alquran.cloud/v1/ayah/'+t.slice(1)+'/quran-uthmani').then(r=>r.json()).then(j=>p.textContent=j.data.text).catch(()=>p.textContent='ئایەتی '+t.slice(1)+' (ئینتەرنێت پێویستە)')}else p.textContent=t;
+  const u=()=>{const x=c[i]||0;b.textContent=x>=n?'✓ تەواو':x+' / '+n};
+  b.onclick=()=>{if((c[i]||0)<n)c[i]=(c[i]||0)+1;try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}u()};
+  u();d.append(p,b);box.append(d)})}
+document.querySelectorAll('#azSeg button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('#azSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+})();
 </script>
 </body>
 </html>
