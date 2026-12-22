@@ -174,6 +174,7 @@ nav.bottom-nav{padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
 nav.bottom-nav button{min-width:0;font-size:.66rem;line-height:1.25;padding:7px 1px 10px;text-align:center}
 nav.bottom-nav button .ic{width:24px;height:24px}
 nav.bottom-nav button[aria-pressed=true]:after{left:16%;right:16%}
+.game-nav{font-size:.74rem!important;font-weight:700;transform:scale(1.04);color:#e0b85c!important}.game-nav .ic{width:30px!important;height:30px!important}.game-nav[aria-pressed=true]{background:rgba(224,184,92,.08)!important;border-radius:14px!important}
 .item .lbl{font-size:.8rem;font-weight:700;color:#e0b85c;margin-bottom:2px}
 .qbox{padding-bottom:12px;border-bottom:1px dashed rgba(224,184,92,.35);margin-bottom:12px}
 .qbox h3{margin:0}
@@ -285,6 +286,7 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 .fvx{margin-top:6px}
 .playing{background:rgba(240,200,116,.22);border-radius:10px;box-shadow:0 0 0 2px rgba(240,200,116,.6)}
 .mushaf .playing{color:#fff}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stage-grid button{width:100%;min-height:52px}.stage-grid button.locked{opacity:.42;cursor:not-allowed}.stage-grid button:disabled{opacity:.42;cursor:not-allowed}@media(max-width:520px){.stage-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -312,8 +314,8 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <button data-t="quran" aria-pressed="false"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="quran">قورئان</span></button>
 <button data-t="dua" aria-pressed="false"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dua">دوعا</span></button>
 <button data-t="posts" aria-pressed="false"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="posts">بابەت</span></button>
+<button data-t="game" class="game-nav" aria-pressed="false"><svg class="ic"><use href="#i-q"/></svg><span>ڕێگای چاکە</span></button>
 <button data-t="books" aria-pressed="false"><svg class="ic"><use href="#i-lib"/></svg><span data-i18n="books">کتێبخانە</span></button>
-<button data-t="questions" aria-pressed="false"><svg class="ic"><use href="#i-q"/></svg><span data-i18n="qaS">پرسیار</span></button>
 <button data-t="more" aria-pressed="false"><svg class="ic"><use href="#i-more"/></svg><span data-i18n="more">زیاتر</span></button>
 </nav>
 <main>
@@ -326,7 +328,7 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <div class="sl s5"><div class="lattice"></div><div class="st"></div><svg class="sky" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice"><use href="#sk"/></svg></div>
 </div>
 <h2 data-i18n="wTitle">بەخێربێیت بۆ ئاگاهی</h2><p data-i18n="wSub">قورئان، دوعا و زانیاری ئاینی لە یەک شوێن</p><div class="orn">۞</div></div>
-<div class="quick"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button></div>
+<div class="quick"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button><button data-go="game"><svg class="ic"><use href="#i-q"/></svg><span>ڕێگای چاکە</span><span class="chev">‹</span></button></div>
 <div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div>
 <div id="ptBox" style="margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center">
 <h3 style="margin:0 0 8px">کاتەکانی بانگ</h3>
@@ -374,7 +376,7 @@ show();setInterval(show,60000);
 <button id="hCount" aria-label="count">0</button><button class="pill" id="hReset">↻ <span data-i18n="reset">سفرکردنەوە</span></button></div>
 </section>
 <section id="search" hidden><div class="section-heading"><h2>گەڕان</h2></div><div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div><div id="sres"></div></section>
-<section id="more" hidden><div class="tiles"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div><p class="note" style="text-align:center;margin-top:24px">Bang-Kurdistan</p></section>
+<section id="more" hidden><div class="tiles"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="questions"><svg class="ic"><use href="#i-q"/></svg><span data-i18n="qaS">پرسیار</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div><p class="note" style="text-align:center;margin-top:24px">Bang-Kurdistan</p></section>
 <section id="azkar" hidden><div class="section-heading"><h2>زیکرەکان</h2></div>
 <div class="seg" id="azSeg"><button data-k="m" aria-pressed="true">بەیانیان</button><button data-k="e" aria-pressed="false">ئێواران</button><button data-k="s" aria-pressed="false">پێش خەوتن</button></div>
 <div id="azList"></div></section>
@@ -418,6 +420,7 @@ show();setInterval(show,60000);
 <section id="favs" hidden><div class="section-heading"><h2>دڵخوازەکان</h2></div><div id="favList"></div></section>
 <section id="qibla" hidden><div class="section-heading"><h2>قیبلەنما</h2></div><div class="tool"><div class="qdial"><div id="qArrow">▲</div></div><p id="qTxt" class="note"></p><button id="qBtn" class="pill" type="button">چالاککردنی قیبلەنما</button><p class="note">مۆبایلەکە ئاسۆیی بگرە و دوور لە ئاسن و موگناتیس. تیرەکە ئاراستەی قیبلە نیشان دەدات.</p></div></section>
 <section id="goal" hidden><div class="section-heading"><h2>ئامانجی خوێندنەوە</h2></div><div class="tool"><label for="gNum">ئامانجی ڕۆژانە (لاپەڕەی قورئان)</label><input id="gNum" type="number" min="1" max="604" inputmode="numeric"><div class="gbar"><i id="gFill"></i></div><b id="gToday"></b><div id="gStreak" class="note"></div><div class="grow"><button class="pill sm" data-g="1">+١ لاپەڕە</button><button class="pill sm" data-g="5">+٥</button><button class="pill sm" data-g="10">+١٠</button><button class="pill sm" data-g="-1">−١</button></div></div></section>
+<section id="game" hidden><div class="section-heading"><h2>ڕێگای چاکە</h2><span class="pill sm">قۆناغ بە قۆناغ</span></div><div class="item"><p class="note">وەڵامی ڕاست قۆناغی داهاتوو دەکاتەوە. کاتت کەمتر بێت، خاڵی خێراییت زیاتر دەبێت.</p><div id="gameList"></div></div></section>
 <section id="questions" hidden><div class="section-heading"><h2>پرسیار و وەڵام</h2></div><details class="aya"><summary>پایەکانی ئیسلام چەندن؟</summary><p>پێنج: شایەتومان، نوێژ، زەکات، ڕۆژووی ڕەمەزان، حەج بۆ ئەوەی توانای هەبێت.</p></details><details class="aya"><summary>پایەکانی ئیمان چین؟</summary><p>باوەڕ بە خوا، فریشتەکان، کتێبەکان، پێغەمبەران، ڕۆژی دوایی، و قەدەر بە خێر و شەڕییەوە.</p></details><details class="aya"><summary>قورئان چەند سوورەتە؟</summary><p>١١٤ سوورەت.</p></details><details class="aya"><summary>یەکەم ئایەت کە دابەزی کامە بوو؟</summary><p>سەرەتای سوورەتی العلق: «اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ».</p></details><details class="aya"><summary>نوێژە فەرزەکان چەندن؟</summary><p>پێنج: بەیانی، نیوەڕۆ، عەسر، مەغریب، عیشا.</p></details><div id="questionList"></div></section>
 <section id="notes" hidden><div class="section-heading"><h2>تێبینییەکان</h2></div><div id="noteList"></div></section>
 <section id="admin" hidden>
@@ -583,7 +586,7 @@ function dateHTML(a){a=a||{};const d=new Date(),P=(c,off)=>{const o={};new Intl.
   return `<span>${WD[d.getDay()]}</span><span>${k.day} ${KU[k.month-1]} ${k.year+1321+(+a.ky||0)}</span><span>${h.day} ${HJ[h.month-1]} ${h.year+(+a.hy||0)}</span>`}catch(e){return ''}}
 function drawDates(){$('#datebar').innerHTML=dateHTML(window.DADJ)}
 drawDates();setInterval(drawDates,600000);
-const SECS=['azkar','home','quran','dua','zikr','posts','books','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','questions'];
+const SECS=['azkar','home','quran','dua','zikr','posts','books','game','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','game'];
 function go(n){SECS.forEach(x=>{const e=$('#'+x);if(e)e.hidden=x!==n});
  document.querySelectorAll('nav.bottom-nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(MAIN.includes(n)?n:n==='search'?'home':'more')));
  if(n==='dua')duas();if(n==='qibla'&&window.qStart)qStart();if(n==='goal'&&window.gDraw)gDraw();if(n==='favs'&&window.favDraw)favDraw();if(n==='quran'&&window.qbDraw)qbDraw();window.scrollTo(0,0)}
@@ -680,9 +683,9 @@ function fld(k,label,kind,rows,v=''){
 function renderFields(type,data={}){
   const root=$('#dynamicFields');
   if(type==='questions'){
-    root.innerHTML=`<fieldset class="grp"><legend>بەشی پرسیار</legend>${fl('fQuestion','پرسیار','<input id="fQuestion" placeholder="پرسیارەکە بنووسە">')}</fieldset>
+    root.innerHTML=`<fieldset class="grp"><legend>بەشی پرسیار</legend>${fl('fQuestion','پرسیار','<input id="fQuestion" placeholder="پرسیارەکە بنووسە">')}${fl('fStage','ژمارەی قۆناغ','<input id="fStage" type="number" min="1" max="99" value="1" inputmode="numeric">')}${fl('fSeconds','کاتی پرسیار بە چرکە','<input id="fSeconds" type="number" min="5" max="120" value="20" inputmode="numeric">')}</fieldset>
 <fieldset class="grp"><legend>بەشی وەڵام</legend><p class="note">وەڵام ئارەزوومەندانەیە، دەتوانیت دواتر زیادی بکەیت.</p>${[1,2,3,4].map(i=>fl('fAnswer'+i,'وەڵامی '+i,`<textarea id="fAnswer${i}" class="answer-field" placeholder="وەڵامەکە بنووسە"></textarea>`)).join('')}${fl('fCorrect','وەڵامی ڕاست کامەیە؟',`<select id="fCorrect"><option value="0">دیارینەکراو</option>${[1,2,3,4].map(i=>`<option value="${i}">وەڵامی ${i}</option>`).join('')}</select>`)}</fieldset>`;
-    $('#fQuestion').value=data.title||'';for(let i=1;i<=4;i++)$('#fAnswer'+i).value=data['answer'+i]||'';$('#fCorrect').value=String(data.correct||0);return;
+    $('#fQuestion').value=data.title||'';$('#fStage').value=data.stage||1;$('#fSeconds').value=data.seconds||20;for(let i=1;i<=4;i++)$('#fAnswer'+i).value=data['answer'+i]||'';$('#fCorrect').value=String(data.correct||0);return;
   }
   const S=SCHEMA[type]||SCHEMA.posts;
   root.innerHTML=fl('fTitle',S.t,`<input id="fTitle" placeholder="${S.t}">`)+S.f.map(([k,l,kd,r])=>fld(k,l,kd,r,data[k])).join('')+(['books','sharh'].includes(type)?'<label class="field-label" for="fFile">فایلی PDF (تا 10MB)</label><input id="fFile" type="file" accept="application/pdf">':'');
@@ -691,35 +694,14 @@ function renderFields(type,data={}){
 }
 function quiz(box,all){
   const pool=all.filter(x=>x.title&&+x.correct&&[1,2,3,4].filter(i=>x['answer'+i]).length>1);
-  const card=document.createElement('div');card.className='item quiz';box.append(card);
+  const groups={};pool.forEach(x=>{const n=Math.max(1,+x.stage||1);(groups[n]||(groups[n]=[])).push(x)});
+  const stages=Object.keys(groups).map(Number).sort((a,b)=>a-b),card=document.createElement('div');card.className='item quiz';box.append(card);
+  let progress=1;try{progress=Math.max(1,+localStorage.getItem('agahi-game-stage')||1)}catch(e){}
   const mk=(tag,t,cls,to)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;(to||card).append(e);return e};
-  let tmr;
-  const intro=()=>{clearInterval(tmr);card.textContent='';mk('h3','کویزی ئاینی');
-    if(!pool.length){mk('div','هێشتا پرسیاری کویز زیاد نەکراوە.','note');return}
-    mk('div',Math.min(10,pool.length)+' پرسیار، هەر پرسیارێک ١٠ چرکەی هەیە.','note');
-    mk('button','دەستپێکردن','pill',card).onclick=start};
-  const start=()=>{
-    const qs=pool.slice().sort(()=>Math.random()-.5).slice(0,10);let i=0,score=0;
-    const show=()=>{
-      clearInterval(tmr);card.textContent='';
-      if(i>=qs.length){const r=score/qs.length;mk('h3','ئەنجام');mk('div',score+' / '+qs.length,'qscore');
-        mk('div',r>=.8?'ماشاڵڵا، زۆر باشە!':r>=.5?'باشە، دووبارە هەوڵ بدەرەوە.':'هەوڵ بدەرەوە، فێربوون بەردەوامە.','note');
-        const row=mk('div','','acts');mk('button','دووبارە','pill',row).onclick=start;mk('button','کۆتایی','',row).onclick=intro;return}
-      const x=qs[i],ids=[1,2,3,4].filter(k=>x['answer'+k]),ok=+x.correct;
-      const hd=mk('div','','qhead');mk('span','پرسیار '+(i+1)+' / '+qs.length,'',hd);const num=mk('span','10','tnum',hd);
-      const bar=mk('div','','tbar'),fill=mk('i','','',bar);mk('h3',x.title);
-      const msg=mk('div','','qres'),btns=ids.map(k=>[k,mk('button',x['answer'+k],'opt')]);let done=false;
-      const lock=pick=>{if(done)return;done=true;clearInterval(tmr);
-        btns.forEach(([k,o])=>{o.disabled=true;if(k===ok)o.classList.add('ok');else if(k===pick)o.classList.add('bad')});
-        if(pick===ok)score++;
-        msg.textContent=pick===ok?'✓ ڕاستە!':pick?'✗ هەڵەیە، وەڵامی ڕاست بە سەوز دیارە.':'⏱ کات تەواو بوو.';msg.className='qres '+(pick===ok?'good':'wrong');
-        mk('button',i+1<qs.length?'پرسیاری دواتر':'بینینی ئەنجام','pill',card).onclick=()=>{i++;show()}};
-      btns.forEach(([k,o])=>o.onclick=()=>lock(k));
-      const end=Date.now()+10000;
-      tmr=setInterval(()=>{const r=Math.max(0,end-Date.now());fill.style.width=r/100+'%';fill.style.background=r<3000?'#e07a7a':'';num.textContent=Math.ceil(r/1000);if(r<=0)lock(0)},100);
-    };
-    show();
-  };
+  const intro=()=>{card.textContent='';mk('h3','قۆناغەکانی ڕێگای چاکە');mk('div','قۆناغێک هەڵبژێرە. هەر پرسیارێک تایمەر و خاڵی خێرایی هەیە.','note');const grid=mk('div','', 'stage-grid');stages.forEach(n=>{const b=mk('button','قۆناغی '+n+' · '+groups[n].length+' پرسیار','pill',grid);b.disabled=n>progress;b.classList.toggle('locked',n>progress);b.onclick=()=>start(n)})};
+  const start=stage=>{const qs=groups[stage].slice().sort(()=>Math.random()-.5);let i=0,score=0,correct=0,tmr;
+    const show=()=>{clearInterval(tmr);card.textContent='';if(i>=qs.length){const pct=Math.round(correct/qs.length*100);if(stage===progress&&pct>=60){progress=Math.max(progress,stage+1);try{localStorage.setItem('agahi-game-stage',progress)}catch(e){}}mk('h3','ئەنجامی قۆناغی '+stage);mk('div',score.toLocaleString('ku')+' خاڵ','qscore');mk('div',correct+' / '+qs.length+' وەڵامی ڕاست · '+pct+'٪','note');mk('div',pct>=80?'ماشاڵڵا، زۆر باشە!':pct>=60?'قۆناغی داهاتوو کرایەوە.':'بۆ کردنەوەی قۆناغی داهاتوو، کەمەکەم ٦٠٪ پێویستە.','qres '+(pct>=60?'good':'wrong'));const row=mk('div','','acts');mk('button','دووبارەکردنەوە','pill',row).onclick=()=>start(stage);mk('button','گەڕانەوە بۆ قۆناغەکان','',row).onclick=intro;return}
+      const x=qs[i],ids=[1,2,3,4].filter(k=>x['answer'+k]),ok=+x.correct,seconds=Math.min(120,Math.max(5,+x.seconds||20));const hd=mk('div','','qhead');mk('span','قۆناغی '+stage+' · پرسیار '+(i+1)+' / '+qs.length,'',hd);const num=mk('span',String(seconds),'tnum',hd);const bar=mk('div','','tbar'),fill=mk('i','','',bar);mk('h3',x.title);const msg=mk('div','','qres'),btns=ids.map(k=>[k,mk('button',x['answer'+k],'opt')]);let done=false;const lock=pick=>{if(done)return;done=true;clearInterval(tmr);const left=Math.max(0,deadline-Date.now()),bonus=pick===ok?Math.ceil(left/1000)*5:0;btns.forEach(([k,o])=>{o.disabled=true;if(k===ok)o.classList.add('ok');else if(k===pick)o.classList.add('bad')});if(pick===ok){correct++;score+=100+bonus}msg.textContent=pick===ok?'✓ ڕاستە! +'+(100+bonus)+' خاڵ':pick?'✗ هەڵەیە، وەڵامی ڕاست بە سەوز دیارە.':'⏱ کات تەواو بوو.';msg.className='qres '+(pick===ok?'good':'wrong');mk('button',i+1<qs.length?'پرسیاری دواتر':'بینینی ئەنجام','pill',card).onclick=()=>{i++;show()}};btns.forEach(([k,o])=>o.onclick=()=>lock(k));const deadline=Date.now()+seconds*1000;tmr=setInterval(()=>{const r=Math.max(0,deadline-Date.now());fill.style.width=r/(seconds*10)+'%';fill.style.background=r<seconds*250?'#e07a7a':'';num.textContent=Math.ceil(r/1000);if(r<=0)lock(0)},100)};show()};
   intro();
 }
 function body(type,x,add,c,adm){
@@ -823,7 +805,7 @@ let user;
 async function list(type,box,adminMode=false){
   box.textContent='';const q=await F.getDocs(F.query(F.collection(db,type),F.orderBy('at','desc')));
   box.textContent=q.empty&&['posts','books','questions','notes','sharh','audio'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
-  if(type==='questions'&&!adminMode){const all=[];q.forEach(d=>all.push(d.data()));quiz(box,all);return}
+  if(type==='questions'&&!adminMode){const all=[];q.forEach(d=>all.push(d.data()));quiz(box,all);const gb=$('#gameList');if(gb){gb.textContent='';quiz(gb,all)}return}
   if(type==='zikr'){document.querySelectorAll('#word [data-x],#hWord [data-x]').forEach(o=>o.remove());
     q.forEach(d=>{const t=d.data().arabic||d.data().title,o=new Option(t);o.dataset.x=1;$('#word').add(o);const h=new Option(t,d.data().count||0);h.dataset.x=1;$('#hWord').add(h)});hRestore()}
   q.forEach(d=>{
@@ -1025,7 +1007,7 @@ $('#save').onclick=async()=>{
   const type=editing?editing.type:$('#type').value;
   const data={at:Date.now()};
   if(type==='questions'){
-    data.title=$('#fQuestion').value.trim();
+    data.title=$('#fQuestion').value.trim();data.stage=Math.max(1,+$('#fStage').value||1);data.seconds=Math.min(120,Math.max(5,+$('#fSeconds').value||20));
     for(let i=1;i<=4;i++)data['answer'+i]=$('#fAnswer'+i).value.trim();
     data.correct=+$('#fCorrect').value||0;
     if(!data.title){$('#msg').textContent='پرسیارەکە بنووسە.';return}
