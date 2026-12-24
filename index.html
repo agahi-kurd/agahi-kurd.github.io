@@ -328,7 +328,7 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <div class="sl s5"><div class="lattice"></div><div class="st"></div><svg class="sky" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice"><use href="#sk"/></svg></div>
 </div>
 <h2 data-i18n="wTitle">بەخێربێیت بۆ ئاگاهی</h2><p data-i18n="wSub">قورئان، دوعا و زانیاری ئاینی لە یەک شوێن</p><div class="orn">۞</div></div>
-<div class="quick"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button><button data-go="game"><svg class="ic"><use href="#i-q"/></svg><span>ڕێگای چاکە</span><span class="chev">‹</span></button></div>
+<div class="quick"><button data-go="poetry" style="grid-column:1/-1"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="poetry">شیعر</span></button><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="quran"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="qName">قورئانی پیرۆز</span><span class="chev">‹</span></button><button data-go="dua"><svg class="ic"><use href="#i-hands"/></svg><span data-i18n="dName">دوعاکان</span><span class="chev">‹</span></button><button data-go="game"><svg class="ic"><use href="#i-q"/></svg><span>ڕێگای چاکە</span><span class="chev">‹</span></button></div>
 <div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="hq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div>
 <div id="ptBox" style="margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center">
 <h3 style="margin:0 0 8px">کاتەکانی بانگ</h3>
@@ -376,7 +376,7 @@ show();setInterval(show,60000);
 <button id="hCount" aria-label="count">0</button><button class="pill" id="hReset">↻ <span data-i18n="reset">سفرکردنەوە</span></button></div>
 </section>
 <section id="search" hidden><div class="section-heading"><h2>گەڕان</h2></div><div class="sbar"><svg class="ic"><use href="#i-search"/></svg><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="بگەڕێ لە بابەت، پرسیار، دوعا، کتێب…"></div><div id="sres"></div></section>
-<section id="more" hidden><div class="tiles"><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="questions"><svg class="ic"><use href="#i-q"/></svg><span data-i18n="qaS">پرسیار</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div><p class="note" style="text-align:center;margin-top:24px">Bang-Kurdistan</p></section>
+<section id="more" hidden><div class="tiles"><button data-go="poetry"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="poetry">شیعر</span><span class="chev">‹</span></button><button data-go="azkar"><svg class="ic"><use href="#i-bead"/></svg><span>زیکرەکان</span></button><button data-go="search"><svg class="ic"><use href="#i-search"/></svg><span>گەڕان</span><span class="chev">‹</span></button><button data-go="favs"><span>❤️</span><span>دڵخوازەکان</span><span class="chev">‹</span></button><button data-go="qibla"><span>🧭</span><span>قیبلەنما</span><span class="chev">‹</span></button><button data-go="goal"><span>📖</span><span>ئامانجی خوێندنەوە</span><span class="chev">‹</span></button><button data-go="zikr"><svg class="ic"><use href="#i-bead"/></svg><span data-i18n="zikr">تەسبیح</span><span class="chev">‹</span></button><button data-go="questions"><svg class="ic"><use href="#i-q"/></svg><span data-i18n="qaS">پرسیار</span><span class="chev">‹</span></button><button data-go="notes"><svg class="ic"><use href="#i-note"/></svg><span data-i18n="notes">تێبینی</span><span class="chev">‹</span></button></div><p class="note" style="text-align:center;margin-top:24px">Bang-Kurdistan</p></section>
 <section id="azkar" hidden><div class="section-heading"><h2>زیکرەکان</h2></div>
 <div class="seg" id="azSeg"><button data-k="m" aria-pressed="true">بەیانیان</button><button data-k="e" aria-pressed="false">ئێواران</button><button data-k="s" aria-pressed="false">پێش خەوتن</button></div>
 <div id="azList"></div></section>
@@ -412,6 +412,7 @@ show();setInterval(show,60000);
 <button id="reset">سفرکردنەوە</button>
 <div id="zikrList"></div>
 </section>
+<section id="poetry" hidden><div class="section-heading"><h2 data-i18n="poetry">شیعر</h2></div><div id="poemList"></div></section>
 <section id="posts" hidden><div class="seg" id="pv"><button data-v="posts" aria-pressed="true">بابەتەکان</button><button data-v="sharh" aria-pressed="false">شەرحی کتێب</button><button data-v="audio" aria-pressed="false">کتێبی دەنگی</button></div>
 <div id="postsBox"><div class="section-heading"><h2 data-i18n="postsTitle">بابەتەکان</h2></div><div id="postList"></div></div>
 <div id="audioBox" hidden><div class="section-heading"><h2>کتێبی دەنگی</h2></div><div id="audioList"></div></div>
@@ -430,7 +431,7 @@ show();setInterval(show,60000);
 <h3 id="formHeading">زیادکردنی ناوەڕۆک</h3>
 <label for="type">بەشی زیادکردن</label>
 <select id="type" aria-label="بەشی زیادکردن">
-<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option>
+<option value="poems">شیعر</option><option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option>
 <option value="duas">دوعا</option>
 <option value="zikr">زیکر (تەسبیح)</option>
 <option value="books">کتێبخانە</option>
@@ -443,7 +444,7 @@ show();setInterval(show,60000);
 <hr class="admin-divider">
 <h3>بەڕێوەبردنی بابەتەکان</h3>
 <select id="manageType" aria-label="بەشی بەڕێوەبردن">
-<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option><option value="duas">دوعا</option>
+<option value="poems">شیعر</option><option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option><option value="duas">دوعا</option>
 <option value="zikr">زیکر</option><option value="books">کتێبخانە</option>
 <option value="questions">پرسیار و وەڵام</option><option value="notes">تێبینی</option>
 </select>
@@ -515,9 +516,9 @@ const dictionaries={
  ar:{tagline:'مكتبة ورفيق للروح',subtitle:'مساحة للقراءة والتأمل والتقرب',welcome:'أهلاً بك في آگاهي',heroTitle:'أنر قلبك بالمعرفة',heroText:'اقرأ القرآن، وتعلّم الأدعية، واذكر الله، واستفد من مكتبتنا.',readQuran:'ابدأ القراءة',dailyDua:'الأدعية',quran:'القرآن',dua:'الدعاء',zikr:'التسبيح',posts:'المقالات',books:'المكتبة',account:'حسابي',quranTitle:'القرآن الكريم',quranHint:'القراءة والترجمة',duaTitle:'أدعية من القرآن',zikrTitle:'التسبيح والذكر',postsTitle:'المقالات',booksTitle:'المكتبة'},
  en:{tagline:'A library and companion for the soul',subtitle:'A place for reading, reflection, and connection',welcome:'Welcome to Agahi',heroTitle:'Illuminate your heart with knowledge',heroText:'Read the Quran, explore duas, remember Allah, and discover our library.',readQuran:'Start reading',dailyDua:'Daily duas',quran:'Quran',dua:'Dua',zikr:'Tasbih',posts:'Articles',books:'Library',account:'Account',quranTitle:'The Holy Quran',quranHint:'Reading and translation',duaTitle:'Quranic duas',zikrTitle:'Tasbih and remembrance',postsTitle:'Articles',booksTitle:'Library'}
 };
-Object.assign(dictionaries.ckb,{qaS:'پرسیار',home:'سەرەکی',more:'زیاتر',wTitle:'بەخێربێیت بۆ ئاگاهی',wSub:'قورئان، دوعا و زانیاری ئاینی لە یەک شوێن',qName:'قورئانی پیرۆز',qTr:'«بەناوی خوای میهرەبان و خۆشەویست»',readMore:'خوێندنەوەی زیاتر',dName:'دوعاکان',dText:'خودا ڕۆژێکی باش و پڕ لە خێر بۆمان بێنێت',seeMore:'بینینی زیاتر',tName:'تەسبیح',reset:'سفرکردنەوە',qa:'پرسیار و وەڵام',notes:'تێبینی'});
-Object.assign(dictionaries.ar,{qaS:'أسئلة',home:'الرئيسية',more:'المزيد',wTitle:'أهلاً بك في آگاهي',wSub:'القرآن والأدعية والمعرفة الدينية في مكان واحد',qName:'القرآن الكريم',qTr:'«بسم الله الرحمن الرحيم»',readMore:'اقرأ المزيد',dName:'الأدعية',dText:'اللهم اجعل يومنا يوماً طيباً مليئاً بالخير',seeMore:'عرض المزيد',tName:'التسبيح',reset:'إعادة',qa:'أسئلة وأجوبة',notes:'ملاحظات'});
-Object.assign(dictionaries.en,{qaS:'Q&A',home:'Home',more:'More',wTitle:'Welcome to Agahi',wSub:'Quran, duas and religious knowledge in one place',qName:'The Holy Quran',qTr:'"In the name of God, the Most Gracious, the Most Merciful"',readMore:'Read more',dName:'Duas',dText:'May God make our day good and full of blessing',seeMore:'See more',tName:'Tasbih',reset:'Reset',qa:'Questions & Answers',notes:'Notes'});
+Object.assign(dictionaries.ckb,{poetry:'شیعر',qaS:'پرسیار',home:'سەرەکی',more:'زیاتر',wTitle:'بەخێربێیت بۆ ئاگاهی',wSub:'قورئان، دوعا و زانیاری ئاینی لە یەک شوێن',qName:'قورئانی پیرۆز',qTr:'«بەناوی خوای میهرەبان و خۆشەویست»',readMore:'خوێندنەوەی زیاتر',dName:'دوعاکان',dText:'خودا ڕۆژێکی باش و پڕ لە خێر بۆمان بێنێت',seeMore:'بینینی زیاتر',tName:'تەسبیح',reset:'سفرکردنەوە',qa:'پرسیار و وەڵام',notes:'تێبینی'});
+Object.assign(dictionaries.ar,{poetry:'الشعر',qaS:'أسئلة',home:'الرئيسية',more:'المزيد',wTitle:'أهلاً بك في آگاهي',wSub:'القرآن والأدعية والمعرفة الدينية في مكان واحد',qName:'القرآن الكريم',qTr:'«بسم الله الرحمن الرحيم»',readMore:'اقرأ المزيد',dName:'الأدعية',dText:'اللهم اجعل يومنا يوماً طيباً مليئاً بالخير',seeMore:'عرض المزيد',tName:'التسبيح',reset:'إعادة',qa:'أسئلة وأجوبة',notes:'ملاحظات'});
+Object.assign(dictionaries.en,{poetry:'Poetry',qaS:'Q&A',home:'Home',more:'More',wTitle:'Welcome to Agahi',wSub:'Quran, duas and religious knowledge in one place',qName:'The Holy Quran',qTr:'"In the name of God, the Most Gracious, the Most Merciful"',readMore:'Read more',dName:'Duas',dText:'May God make our day good and full of blessing',seeMore:'See more',tName:'Tasbih',reset:'Reset',qa:'Questions & Answers',notes:'Notes'});
 function setLanguage(code){
  const d=dictionaries[code]||dictionaries.ckb;
  document.documentElement.lang=code;document.documentElement.dir=code==='en'?'ltr':'rtl';
@@ -586,7 +587,7 @@ function dateHTML(a){a=a||{};const d=new Date(),P=(c,off)=>{const o={};new Intl.
   return `<span>${WD[d.getDay()]}</span><span>${k.day} ${KU[k.month-1]} ${k.year+1321+(+a.ky||0)}</span><span>${h.day} ${HJ[h.month-1]} ${h.year+(+a.hy||0)}</span>`}catch(e){return ''}}
 function drawDates(){$('#datebar').innerHTML=dateHTML(window.DADJ)}
 drawDates();setInterval(drawDates,600000);
-const SECS=['azkar','home','quran','dua','zikr','posts','books','game','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','game'];
+const SECS=['poetry','azkar','home','quran','dua','zikr','posts','books','game','questions','notes','admin','more','search','qibla','goal','favs'],MAIN=['home','quran','dua','posts','books','game'];
 function go(n){SECS.forEach(x=>{const e=$('#'+x);if(e)e.hidden=x!==n});
  document.querySelectorAll('nav.bottom-nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(MAIN.includes(n)?n:n==='search'?'home':'more')));
  if(n==='dua')duas();if(n==='qibla'&&window.qStart)qStart();if(n==='goal'&&window.gDraw)gDraw();if(n==='favs'&&window.favDraw)favDraw();if(n==='quran'&&window.qbDraw)qbDraw();window.scrollTo(0,0)}
@@ -654,7 +655,7 @@ async function openReader(title,parts){
     R.onscroll=mark;mark();
   }catch{if(token===rtoken)P.innerHTML='<p class="center">نەتوانرا PDFـەکە بکرێتەوە. دەتوانیت دایبگریت.</p>'}
 }
-const BOXES={posts:'#postList',sharh:'#sharhList',audio:'#audioList',duas:'#duaList',zikr:'#zikrList',books:'#bookList',questions:'#questionList',notes:'#noteList'};
+const BOXES={poems:'#poemList',posts:'#postList',sharh:'#sharhList',audio:'#audioList',duas:'#duaList',zikr:'#zikrList',books:'#bookList',questions:'#questionList',notes:'#noteList'};
 const CHUNK=700*1024;
 const OWNER_EMAIL='neazxadm@gmail.com';
 const categories=['عەقیدە','نوێژ','ڕۆژوو','زەکات و حەج','قورئان و تەفسیری','حەدیس و سوننەت','ئەخلاق و ژیانی ڕۆژانە','مێژووی ئیسلام'];
@@ -664,6 +665,7 @@ const SCHEMA={
  zikr:{t:'ناوی زیکر',f:[['arabic','دەقی زیکر (عەرەبی)','in'],['text','واتا / فەزڵی زیکر','ta',3],['count','ژمارەی پێشنیارکراو','num']]},
  books:{t:'ناوی کتێب',f:[['author','نووسەر','in'],['category','بابەتی کتێب','sel'],['text','کورتەی کتێب','ta',4],['link','بەستەری کتێب (ئەگەر PDF نییە)','url']]},
  sharh:{t:'ناوی کتێب (شەرح)',f:[['author','نووسەری کتێب','in'],['teacher','وتنەوەی لەلایەن (مامۆستا)','in'],['text','کورتەی شەرحەکە','ta',4],['link','بەستەری کتێب (ئەگەر PDF نییە)','url'],['lessons','وانەکان: هەر دێڕێک «ناو | بەستەر»، بۆ بەش: # ناوی بەش','ta',9]]},
+ poems:{t:'ناونیشانی شیعر',f:[['author','شاعیر','in'],['text','دەقی شیعر','ta',8],['video','لینکی یوتیوب (ئارەزوومەندانە)','in']]},
  audio:{t:'ناوی کتێبی دەنگی',f:[['author','نووسەر','in'],['teacher','خوێنەرەوە / گێڕەرەوە','in'],['text','کورتەیەک دەربارەی کتێبەکە','ta',3],['tracks','بەشەکان: هەر دێڕێک «ناوی بەش | بەستەری دەنگ»، بۆ کۆمەڵە: # ناو','ta',9]]},
  notes:{t:'ناونیشانی تێبینی',f:[['text','دەقی تێبینی','ta',5]]}
 };
@@ -688,7 +690,7 @@ function renderFields(type,data={}){
     $('#fQuestion').value=data.title||'';$('#fStage').value=data.stage||1;$('#fSeconds').value=data.seconds||20;for(let i=1;i<=4;i++)$('#fAnswer'+i).value=data['answer'+i]||'';$('#fCorrect').value=String(data.correct||0);return;
   }
   const S=SCHEMA[type]||SCHEMA.posts;
-  root.innerHTML=fl('fTitle',S.t,`<input id="fTitle" placeholder="${S.t}">`)+S.f.map(([k,l,kd,r])=>fld(k,l,kd,r,data[k])).join('')+(['books','sharh'].includes(type)?'<label class="field-label" for="fFile">فایلی PDF (تا 10MB)</label><input id="fFile" type="file" accept="application/pdf">':'');
+  root.innerHTML=fl('fTitle',S.t,`<input id="fTitle" placeholder="${S.t}">`)+S.f.map(([k,l,kd,r])=>fld(k,l,kd,r,data[k])).join('')+(['books','sharh'].includes(type)?'<label class="field-label" for="fFile">فایلی PDF (تا 10MB)</label><input id="fFile" type="file" accept="application/pdf">':'')+(type==='poems'?'<label class="field-label" for="fFile">دەنگی شیعر (تا 10MB)</label><input id="fFile" type="file" accept="audio/*">':'');
   $('#fTitle').value=data.title||'';
   for(const [k] of S.f)if($('#f_'+k))$('#f_'+k).value=data[k]||'';
 }
@@ -804,7 +806,7 @@ const OWNER_EMAIL='neazxadm@gmail.com';
 let user;
 async function list(type,box,adminMode=false){
   box.textContent='';const q=await F.getDocs(F.query(F.collection(db,type),F.orderBy('at','desc')));
-  box.textContent=q.empty&&['posts','books','questions','notes','sharh','audio'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
+  box.textContent=q.empty&&['poems','posts','books','questions','notes','sharh','audio'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
   if(type==='questions'&&!adminMode){const all=[];q.forEach(d=>all.push(d.data()));quiz(box,all);const gb=$('#gameList');if(gb){gb.textContent='';quiz(gb,all)}return}
   if(type==='zikr'){document.querySelectorAll('#word [data-x],#hWord [data-x]').forEach(o=>o.remove());
     q.forEach(d=>{const t=d.data().arabic||d.data().title,o=new Option(t);o.dataset.x=1;$('#word').add(o);const h=new Option(t,d.data().count||0);h.dataset.x=1;$('#hWord').add(h)});hRestore()}
@@ -859,6 +861,17 @@ async function list(type,box,adminMode=false){
       const d=document.createElement('details');d.className='fold';const sm=document.createElement('summary'),bd=document.createElement('div');bd.className='foldbody';
       const kids=[...c.children],h=kids.findIndex(e=>e.tagName==='H3');
       kids.forEach((e,i)=>(i<=h?sm:bd).append(e));d.append(sm,bd);c.append(d);
+    }
+    if(type==='poems'&&!adminMode){
+      c.style.textAlign='center';
+      c.querySelectorAll('.pre').forEach(p=>{p.style.whiteSpace='pre-wrap';p.style.lineHeight='2.2'});
+      if(x.parts){const b=document.createElement('button');b.type='button';b.className='pill';b.textContent='▶ گوێگرتن';c.append(b);
+        b.onclick=async()=>{b.disabled=true;b.textContent='چاوەڕێ بکە…';
+          try{const bufs=[];for(let i=0;i<x.parts;i++){const p=await F.getDoc(F.doc(db,'files',d.id+'_'+i));bufs.push(p.data().b.toUint8Array())}
+            const a=document.createElement('audio');a.controls=true;a.style.width='100%';a.src=URL.createObjectURL(new Blob(bufs,{type:x.mime}));b.replaceWith(a);a.play().catch(()=>{})}
+          catch(e){b.disabled=false;b.textContent='دووبارە هەوڵ بدە'}}}
+      const v=(x.video||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+      if(v){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+v[1];f.title=x.title;f.loading='lazy';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0';c.append(f)}
     }
     box.append(c);
   });
@@ -1017,14 +1030,14 @@ $('#save').onclick=async()=>{
     for(const [k] of (SCHEMA[type]||SCHEMA.posts).f)data[k]=($('#f_'+k)?.value||'').trim();
     if(!data.title){$('#msg').textContent='ناونیشان بنووسە.';return}
   }
-  const file=['books','sharh'].includes(type)?$('#fFile')?.files[0]:null;
+  const file=['books','sharh','poems'].includes(type)?$('#fFile')?.files[0]:null;
   if(file&&file.size>10*1024*1024){$('#msg').textContent='فایلەکە لە 10MB گەورەترە.';return}
   $('#save').disabled=true;
   try{
     const ref=editing?F.doc(db,type,editing.id):F.doc(F.collection(db,type));
     if(file){
       const buf=new Uint8Array(await file.arrayBuffer());
-      data.parts=Math.ceil(buf.length/CHUNK);
+      data.parts=Math.ceil(buf.length/CHUNK);if(type==='poems')data.mime=file.type||'audio/mpeg';
       for(let i=0;i<data.parts;i++){
         $('#msg').textContent=`بارکردن… ${i+1}/${data.parts}`;
         await F.setDoc(F.doc(db,'files',ref.id+'_'+i),{b:F.Bytes.fromUint8Array(buf.slice(i*CHUNK,(i+1)*CHUNK))});
